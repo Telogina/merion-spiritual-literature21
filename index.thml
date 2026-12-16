@@ -1,0 +1,22 @@
+
+  await renderPage();
+ }
+
+ ["admin","reader"].forEach(x=>
+  document.getElementById(x).classList.add("hidden"));
+ document.getElementById("reading").classList.remove("hidden");
+}
+function back(){
+ if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null;}
+ document.getElementById("reading").classList.add("hidden");
+ const role=document.getElementById("role").value;
+ document.getElementById(role).classList.remove("hidden");
+ showBooks();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script></body>
+</html>
